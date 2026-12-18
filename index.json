@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "story": {
+      "type": "story",
+      "settings": {}
+    },
+    "banner": {
+      "type": "brand-banner",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "promo": {
+      "type": "promo-banner",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "promo",
+    "featured",
+    "story",
+    "banner",
+    "newsletter"
+  ]
+}

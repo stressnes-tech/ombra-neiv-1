@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "box": {
+          "type": "included",
+          "settings": {
+            "label": "Box",
+            "icon": "box"
+          }
+        },
+        "case": {
+          "type": "included",
+          "settings": {
+            "label": "Case",
+            "icon": "case"
+          }
+        }
+      },
+      "block_order": [
+        "box",
+        "case"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

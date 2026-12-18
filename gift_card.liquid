@@ -1,0 +1,30 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gift card &ndash; {{ shop.name }}</title>
+  <style>
+    body { margin: 0; font-family: Jost, Arial, sans-serif; background: {{ settings.color_bg }}; color: {{ settings.color_text }}; text-align: center; padding: 48px 20px; }
+    h1 { font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 22px; }
+    .gc-code { display: inline-block; margin: 18px 0; padding: 16px 26px; border: 1px dashed {{ settings.color_muted }}; font-size: 24px; letter-spacing: .12em; }
+    .gc-balance { font-size: 18px; margin: 6px 0; }
+    a.gc-btn { display: inline-block; margin-top: 26px; padding: 14px 28px; background: {{ settings.color_text }}; color: {{ settings.color_bg }}; text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+  </style>
+  {{ content_for_header }}
+</head>
+<body>
+  <h1>{{ shop.name }}</h1>
+  <p class="gc-balance">{{ gift_card.initial_value | money }}</p>
+  {%- if gift_card.enabled == false or gift_card.expired -%}
+    <p>This gift card is {% if gift_card.expired %}expired{% else %}disabled{% endif %}.</p>
+  {%- endif -%}
+  {%- if gift_card.balance != gift_card.initial_value -%}
+    <p class="gc-balance">Remaining balance: {{ gift_card.balance | money }}</p>
+  {%- endif -%}
+  <div class="gc-code">{{ gift_card.code | format_code }}</div>
+  <p>Enter this code at checkout.</p>
+  <a class="gc-btn" href="{{ shop.url }}">Start shopping</a>
+</body>
+</html>
